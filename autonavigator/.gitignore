@@ -1,0 +1,12 @@
+node_modules
+__pycache__
+.next
+.DS_Store
+.env
+venv
+dist
+build
+*.log
+.vscode
+.idea
+autonavigator.db

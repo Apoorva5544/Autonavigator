@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 15, 23, 42;
+}
+
+body {
+    color: #0f172a;
+    background: #f8fafc;
+}
+
+.cell {
+    transition: all 0.2s ease;
+}
+
+.cell-wall {
+    background-color: #334155;
+    animation: pop 0.3s ease-out;
+}
+
+.cell-visited {
+    background-color: rgba(59, 130, 246, 0.5);
+    animation: visitedAnimation 1.5s ease-out alternate infinite;
+}
+
+.cell-path {
+    background-color: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+    animation: pathAnimation 0.5s ease-out forwards;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.3);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1.0);
+    }
+}
+
+@keyframes visitedAnimation {
+    0% {
+        transform: scale(0.3);
+        background-color: rgba(59, 130, 246, 0.2);
+        border-radius: 100%;
+    }
+
+    50% {
+        background-color: rgba(59, 130, 246, 0.5);
+    }
+
+    75% {
+        transform: scale(1.2);
+        background-color: rgba(59, 130, 246, 0.7);
+    }
+
+    100% {
+        transform: scale(1.0);
+        background-color: rgba(59, 130, 246, 0.5);
+    }
+}
+
+@keyframes pathAnimation {
+    0% {
+        transform: scale(0.6);
+    }
+
+    100% {
+        transform: scale(1.0);
+    }
+}
